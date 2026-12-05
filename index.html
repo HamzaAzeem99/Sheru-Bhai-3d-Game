@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+    <!-- Primary SEO -->
+    <title>Sheru Bhai Game | Gold & Diamond Kingdom – Free 3D Adventure</title>
+
+    <meta name="description"
+        content="Explore Sheru Bhai Game: Gold & Diamond Kingdom, a free 3D adventure game. Discover a massive treasure kingdom, explore palaces, collect lost relics, and enjoy an exciting fantasy world.">
+
+    <meta name="keywords"
+        content="Sheru Bhai Game, Gold and Diamond Kingdom, 3D adventure game, free browser game, treasure game, diamond kingdom, gold kingdom, online 3D game, Sheru Bhai">
+
+    <meta name="author" content="Sheru Bhai Game">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+
+    <meta name="theme-color" content="#090b13">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sherabhaigame.vercel.app/">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sheru Bhai Game | Gold & Diamond Kingdom">
+    <meta property="og:description"
+        content="Enter a massive 3D treasure kingdom! Explore golden mountains, diamond lands, mysterious caves and the royal palace.">
+    <meta property="og:url" content="https://sherabhaigame.vercel.app/">
+    <meta property="og:site_name" content="Sheru Bhai Game">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Sheru Bhai Game | Gold & Diamond Kingdom">
+    <meta name="twitter:description"
+        content="Explore a fantasy kingdom filled with gold, diamonds, hidden treasures and adventures. Play free in your browser!">
+
+    <!-- Browser -->
+    <meta name="application-name" content="Sheru Bhai Game">
+    <meta name="apple-mobile-web-app-title" content="Sheru Bhai Game">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E💎%3C/text%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Sheru Bhai Game: Gold & Diamond Kingdom",
+        "url": "https://sherabhaigame.vercel.app/",
+        "description": "A browser-based 3D fantasy adventure game where players explore a treasure kingdom and collect lost relics.",
+        "genre": [
+            "Adventure",
+            "Fantasy",
+            "Exploration"
+        ],
+        "gamePlatform": "Web Browser",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any"
+    }
+    </script>
+
+</head>
+
+<body>
+
+    <div id="load">
+        <h2>FORGING GOLD &amp; DIAMOND KINGDOM…</h2>
+        <div class="bar"><i></i></div>
+    </div>
+
+    <canvas id="c"></canvas>
+
+    <div id="tl">
+
+        <div id="title" class="box">
+            <h1>GOLD &amp; DIAMOND</h1>
+            <p>THE LOST TREASURE KINGDOM · 16-BIT 3D</p>
+        </div>
+
+        <div id="region" class="box">
+            <div id="dot"></div>
+            <span id="rname">KINGDOM OVERVIEW</span>
+        </div>
+
+    </div>
+
+    <div id="tr">
+
+        <button id="menubtn" class="d" onclick="toggleMenu()">☰ MENU</button>
+
+        <div id="menu">
+
+            <div class="g" id="views">
+                <button id="v-overview" class="on" onclick="flyTo('overview')">WORLD MAP</button>
+                <button id="v-temple" onclick="flyTo('temple')">PALACE</button>
+                <button id="v-gold" onclick="flyTo('gold')">GOLD PEAKS</button>
+                <button id="v-diamond" onclick="flyTo('diamond')">DIAMOND</button>
+                <button id="v-cave" onclick="flyTo('cave')">CAVE</button>
+                <button id="v-falls" onclick="flyTo('falls')">FALLS</button>
+            </div>
+
+            <div class="g">
+                <button id="b-time" class="d" onclick="cycleTime()">☀ DAY</button>
+                <button id="b-pix" class="d on" onclick="togglePixel()">👾 16-BIT: ON</button>
+                <button id="b-tour" class="d" onclick="toggleTour()">🎬 TOUR: OFF</button>
+                <button id="b-aud" class="d" onclick="toggleAudio()">🔇 SOUND: OFF</button>
+                <button id="b-play" class="d on" onclick="togglePlay()">🦁 PLAY: ON</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast" class="box">
+        <h3 id="tt">RELIC</h3>
+        <p id="td"></p>
+        <button onclick="closeToast()">CONTINUE</button>
+    </div>
+
+    <div id="ctrl" class="box">
+        <div><b>W A S D</b> / ARROWS : Move Sheru Bhai</div>
+        <div><b>SHIFT</b> : Run · <b>SPACE</b> : Jump</div>
+        <div><b>DRAG</b> : Orbit camera · <b>WHEEL</b> : Zoom</div>
+        <div><b>CLICK CHESTS</b> or walk to them</div>
+    </div>
+
+    <div id="hintbar" class="box">
+        WASD MOVE · SHIFT RUN · SPACE JUMP · DRAG TO LOOK
+    </div>
+
+    <div id="quest" class="box">
+        <div id="qh">
+            <span>LOST RELICS</span>
+            <span id="rc">0 / 7</span>
+        </div>
+
+        <div id="slots"></div>
+
+        <div id="hint">
+            Find the glowing chests, walk up to them or tap them to claim relics!
+        </div>
+    </div>
+
+    <div id="touch">
+        <div id="joy">
+            <div id="knob"></div>
+        </div>
+
+        <div id="br" class="tb">RUN</div>
+        <div id="bj" class="tb p">JUMP</div>
+    </div>
+
+    <!-- Game Engine -->
+    <script src="app.js" type="module"></script>
+
+</body>
+</html>
